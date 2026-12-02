@@ -1,0 +1,20 @@
+name: hourly
+
+# Starts the private automation's tick workflow once an hour.
+# Scheduled runs are unreliable in private repos on the Free plan; this public repo holds no data.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Start tick
+        env:
+          GH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
+        run: gh workflow run tick-hourly.yml -R Miles-hiring/takehome-automation
