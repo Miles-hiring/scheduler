@@ -17,4 +17,4 @@ jobs:
       - name: Start tick
         env:
           GH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
-        run: gh workflow run tick-hourly.yml -R Miles-hiring/takehome-automation
+        run: gh api -X POST repos/Miles-hiring/takehome-automation/actions/workflows/tick-hourly.yml/dispatches -f ref=main
